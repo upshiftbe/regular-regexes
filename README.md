@@ -46,6 +46,11 @@ caches and voices: `Library/Caches/tts/` in an iOS app's data, Android's `com.go
 `tts/`, `voice/` or `voicehttp/` folder), `rre.app_sound_path` (an app's notification and effect sounds: `Library/Sounds/` in an iOS
 app's data, a navigation app's `sound/` folder) and `rre.ios_voice_trigger_path` (`/private/var/mobile/Library/VoiceTrigger/`,
 the owner's recordings of the assistant's wake phrase). Exact folders only: an app's cache as such does not match.
+`rre.streaming_cache_path` matches what a music or short-video app streamed and kept (`Library/Caches/TTPlayerCache/`, a streaming
+app's `nsurlcache/fsCachedData/`), and `rre.game_asset_path` the sounds and music a game downloads with an update
+(`Documents/updated/sfx/`, `gamecaches/`, `XboxGames/<title>/Content/`). `rre.ios_call_services_path` matches the audio the iOS call service plays (`/private/var/mobile/Library/CallServices/`, voicemail
+greetings and the like). `rre.ios_music_download_path` matches a track the iOS Music app downloaded from the streaming library
+(`/private/var/mobile/Media/Music/Downloads/<number>.<extension>`); music synced to the device does not match.
 
 Two more match files an app keeps for itself, by a layout exact enough to tell them from the user's own: `rre.cocos_asset_path`
 (a Cocos game's artwork and sounds, `assets/<bundle>/native/<two hex digits>/<uuid>.<extension>`) and `rre.gurd_cache_path`

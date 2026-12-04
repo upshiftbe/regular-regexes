@@ -48,10 +48,11 @@
   "Devices, apps and paths": [
     "android_app_data_path", "android_id", "android_system_path", "app_cache_path", "app_package_name",
     "app_sound_path", "apple_ecid", "apple_serial_number", "cocos_asset_path", "effect_package_path",
-    "embedded_piece_path", "gurd_cache_path",
-    "ios_app_bundle_path", "ios_app_container_path",
+    "embedded_piece_path", "game_asset_path", "gurd_cache_path",
+    "ios_app_bundle_path", "ios_app_container_path", "ios_call_services_path",
+    "ios_music_download_path",
     "ios_system_path", "ios_udid", "ios_voice_trigger_path", "scaled_asset_path", "script_bundle_path",
-    "speech_synthesis_path", "usb_vid_pid", "uuid", "valdi_resource_path", "windows_app_cache_path", "windows_path",
+    "speech_synthesis_path", "streaming_cache_path", "usb_vid_pid", "uuid", "valdi_resource_path", "windows_app_cache_path", "windows_path",
     "windows_program_data_path", "windows_program_path", "windows_sid", "windows_system_path"
   ],
   "Files and media": [

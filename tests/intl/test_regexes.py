@@ -283,11 +283,21 @@ def test_speech_synthesis_path():
         "/storage/emulated/0/Android/data/com.google.android.apps.maps/testdata/voice/nl/x.mp3",
         "/data/media/0/Android/data/com.google.android.apps.maps/testdata/voice/x.mp3",
         "/data/media/0/Android/data/com.google.android.apps.maps/testdata/voicehttp/en_BEx/voice_instructions_unitless.zip/ROUNDABOUT_TAKE_5TH_EXIT.mp3",
+        "/private/var/mobile/Containers/Data/Application/X/Library/Application Support/CannedSpeechBundles/en-GB/TURN_LEFT.mp3",
+        "/private/var/mobile/Containers/Data/Application/X/Library/Application Support/CannedSpeechBundlesHTTP/nl/a/TURN_LEFT.mp3",
+        "/private/var/mobile/Containers/Data/Application/X/tmp/NSIRD_Maps_a1B2/voice_instructions_ios.zip/TURN_LEFT.mp3",
+        "/private/var/mobile/Containers/Data/Application/X/Documents/audioCues-en/halfway.mp3",
+        "/data/data/com.google.android.apps.maps/app_tts-temp/tts-1/a.wav",
+        "/data/user_de/0/com.android.deskclock/files/com.android.deskclocklib.res1/assets/dynamic_alarm/a/1.ogg",
     ):
         assert rre.speech_synthesis_path(path) == [path]
     for path in (
         "/private/var/mobile/Containers/Data/Application/X/Library/Caches/voice/x.wav",
         "/private/var/mobile/Containers/Data/Application/X/Documents/tts/x.wav",
+        "/private/var/mobile/Containers/Data/Application/X/Library/Application Support/CannedSpeech/x.mp3",
+        "/private/var/mobile/Containers/Data/Application/X/tmp/voice_instructions_ios.zip/x.mp3",
+        "/private/var/mobile/Containers/Data/Application/X/Documents/audio/x.m4a",
+        "/data/data/com.android.deskclock/files/alarm.ogg",
         "/private/var/mobile/Containers/Shared/AppGroup/X/Library/Caches/tts/x.wav",
         "/data/data/com.waze/databases/user.db",
         "/data/data/com.example/cache/tts/x.wav",
@@ -304,17 +314,104 @@ def test_app_sound_path():
         "/private/var/mobile/Containers/Data/Application/X/Library/Sounds/ping.m4a",
         "/var/mobile/Containers/Data/Application/X/Library/Caches/Sounds/ping.wav",
         "/data/data/com.waze/waze/sound/nl/x.mp3",
+        "/private/var/mobile/Containers/Shared/AppGroup/X/Library/Sounds/ping.caf",
+        "/private/var/mobile/Containers/Data/Application/X/Documents/soundbanks/drums/kick.m4a",
+        "/private/var/mobile/Containers/Data/Application/X/Library/Application Support/com.einnovation.temu/wh_res_bundle/com.whaleco.UserNotification/1.0/a.caf",
     ):
         assert rre.app_sound_path(path) == [path]
     for path in (
         "/private/var/mobile/Containers/Data/Application/X/Documents/Sounds/x.m4a",
         "/private/var/mobile/Containers/Data/Application/X/Library/sounds/x.m4a",
         "/private/var/mobile/Library/Sounds/x.m4a",
+        "/private/var/mobile/Containers/Shared/AppGroup/X/Message/Media/a.opus",
+        "/private/var/mobile/Containers/Data/Application/X/Documents/recordings/a.m4a",
         "/data/data/com.example/files/sound/x.mp3",
         "/storage/emulated/0/Notifications/x.mp3",
         "",
     ):
         assert rre.app_sound_path(path) == []
+
+
+def test_streaming_cache_path():
+    for path in (
+        "/private/var/mobile/Containers/Data/Application/X/Library/Caches/TTPlayerCache/a/1.mp3",
+        "/var/mobile/Containers/Data/Application/X/Library/Caches/com.bytedance.x-element.videocaches/a.mp3",
+        "/private/var/mobile/Containers/Data/Application/X/Library/Caches/com.spotify.client/nsurlcache/fsCachedData/A",
+        "/private/var/mobile/Containers/Data/Application/X/Library/AWEResource/effect/music/a.mp3",
+        "/private/var/mobile/Containers/Data/Application/X/Library/Application Support/AWEResource/effect/music/a.mp3",
+        "/data/data/com.zhiliaoapp.musically/files/music/download/a.mp3",
+        "/data/data/com.zhiliaoapp.musically/cache/rl_resource_offline/a",
+    ):
+        assert rre.streaming_cache_path(path) == [path]
+    for path in (
+        "/private/var/mobile/Containers/Data/Application/X/Library/Caches/a.m4a",
+        "/private/var/mobile/Containers/Data/Application/X/Library/Caches/com.spotify.client/a.db",
+        "/private/var/mobile/Containers/Data/Application/X/Documents/TTPlayerCache/a.mp3",
+        "/private/var/mobile/Containers/Shared/AppGroup/X/Library/Caches/TTPlayerCache/a.mp3",
+        "/data/data/com.zhiliaoapp.musically/files/a.mp3",
+        "/data/media/0/Music/a.mp3",
+        "",
+    ):
+        assert rre.streaming_cache_path(path) == []
+
+
+def test_game_asset_path():
+    for path in (
+        "/private/var/mobile/Containers/Data/Application/X/Documents/updated/sfx/a.ogg",
+        "/private/var/mobile/Containers/Data/Application/X/Documents/updated/music/menu/a.ogg",
+        "/private/var/mobile/Containers/Data/Application/X/Documents/gamecaches/1/a.mp3",
+        "/private/var/mobile/Containers/Data/Application/X/Library/Caches/matchMadnessSoundEffect/a.mp3",
+        "/data/data/com.supercell.example/update/sfx/a.ogg",
+        "/data/data/com.example.space/_root/data/user/0/com.supercell.example/update/emotes/a.ogg",
+        "/data/data/com.totalbattle/files/assets/a.mp3",
+        "/data/user/0/com.example.game/files/gamecaches/a.mp3",
+        "C:\\XboxGames\\Some Game\\Content\\audio\\a.pack",
+        "image.E01/XboxGames/Some Game/Content/a.pack",
+    ):
+        assert rre.game_asset_path(path) == [path]
+    for path in (
+        "/private/var/mobile/Containers/Data/Application/X/Documents/updated/a.m4a",
+        "/private/var/mobile/Containers/Data/Application/X/Documents/sfx/a.ogg",
+        "/private/var/mobile/Containers/Data/Application/X/Library/Caches/a.mp3",
+        "/data/data/com.supercell.example/files/a.ogg",
+        "/data/data/com.example/files/assets/a.mp3",
+        "/data/media/0/gamecaches/a.mp3",
+        "C:\\XboxGames\\Some Game\\a.txt",
+        "",
+    ):
+        assert rre.game_asset_path(path) == []
+
+
+def test_ios_call_services_path():
+    for path in (
+        "/private/var/mobile/Library/CallServices/Greetings/default/en/greeting.caf",
+        "/var/mobile/Library/CallServices/a.m4a",
+    ):
+        assert rre.ios_call_services_path(path) == [path]
+    for path in (
+        "/private/var/mobile/Library/CallServicesX/a.m4a",
+        "/private/var/mobile/Library/Voicemail/1.amr",
+        "/private/var/mobile/Library/Recordings/a.m4a",
+        "",
+    ):
+        assert rre.ios_call_services_path(path) == []
+
+
+def test_ios_music_download_path():
+    for path in (
+        "/private/var/mobile/Media/Music/Downloads/9000000000000000001.m4a",
+        "/var/mobile/Media/Music/Downloads/123.m4p",
+    ):
+        assert rre.ios_music_download_path(path) == [path]
+    for path in (
+        "/private/var/mobile/Media/Music/Downloads/interview.m4a",
+        "/private/var/mobile/Media/Music/Downloads/123.m4a/x.plist",
+        "/private/var/mobile/Media/Music/123.m4a",
+        "/private/var/mobile/Media/iTunes_Control/Music/F00/ABCD.m4a",
+        "/private/var/mobile/Media/Recordings/123.m4a",
+        "",
+    ):
+        assert rre.ios_music_download_path(path) == []
 
 
 def test_ios_voice_trigger_path():
