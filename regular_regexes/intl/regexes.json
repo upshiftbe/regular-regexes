@@ -14,7 +14,7 @@
     "regex": "(?<![\\w.@-])(?:com|org|net|app|dev|group|network|[a-z]{2})(?:\\.[A-Za-z](?:[A-Za-z0-9_-]{0,61}[A-Za-z0-9_])?){1,12}(?![\\w@-]|\\.[A-Za-z])",
     "validator": "app_package_name"
   },
-  "app_sound_path": "^(?:(?:/private)?/var/mobile/Containers/Data/Application/[^/\\n]+/Library/(?:Caches/)?Sounds|/data/(?:data|user(?:_de)?/\\d{1,3})/com\\.waze/[^/\\n]+/sound)/[^\\n]*",
+  "app_sound_path": "^(?:(?:/private)?/var/mobile/Containers/(?:Data/Application|Shared/AppGroup)/[^/\\n]+/Library/(?:Caches/)?Sounds|(?:/private)?/var/mobile/Containers/Data/Application/[^/\\n]+/(?:Documents/soundbanks|Library/Application Support/com\\.einnovation\\.temu/wh_res_bundle/com\\.whaleco\\.UserNotification)|/data/(?:data|user(?:_de)?/\\d{1,3})/com\\.waze/[^/\\n]+/sound)/[^\\n]*",
   "apple_ecid": "\\b(?i:ecid|unique ?chip ?id)(?:\\W{1,4}|</key>\\s{0,9}<integer>)(?P<ecid>0[xX][0-9A-Fa-f]{6,16}|[0-9A-Fa-f]{10,16}|\\d{17,20})\\b",
   "apple_serial_number": "\\b(?i:serial(?:[ _-]?(?:number|no|nr))?|s/?n|serien?nummer|n[uú]m[eé]ro d[ei] s[eé]rie|n° de s[eé]rie|numer seryjny|num[aă]r(?:ul)? de serie)(?:\\W{1,4}|</key>\\s{0,9}<string>)(?P<serial>[A-Z0-9]{3}[CDFGHJ-NP-TV-Z][1-9CDFGHJ-NP-RTV-Y][A-Z0-9]{7}|(?=\\d{0,10}[A-Z])[A-Z0-9]{2}\\d(?:0[1-9]|[1-4]\\d|5[0-3])[A-Z0-9]{6}|(?=[A-Z]{0,9}\\d)(?=\\d{0,9}[A-Z])[A-Z0-9]{10})\\b",
   "asn": {
@@ -145,6 +145,7 @@
   "file_share_link": "(?i)(?<![\\w.-])(?:https?://)?(?:[\\w-]+\\.)?(?:mega(?:\\.co)?\\.nz/(?:file/|folder/|#F?!)|we\\.tl/|wetransfer\\.com/downloads/|dropbox\\.com/(?:s|sh|scl|t)/|db\\.tt/|(?:drive|docs)\\.google\\.com/|1drv\\.ms/|gofile\\.io/d/|pixeldrain\\.com/[lu]/|privnote\\.com/|pastebin\\.com/|mediafire\\.com/|swisstransfer\\.com/d/|wormhole\\.app/|drive\\.proton\\.me/urls/|files\\.catbox\\.moe/)[^\\s<>\"']+(?<![.,;:!?)\\]])",
   "filevault_recovery_key": "(?i:\\bFileVault(?:[ -]?(?:personal[ -])?recovery)?(?:[ -]?key)?|\\b(?:personal[ -])?recovery[ -]?key|\\bherstelsleutel|\\bWiederherstellungsschlüssel|\\bcl[ée] de (?:secours|récupération)|\\bclave de recuperación|\\bchiave di (?:recupero|ripristino)|\\bklucz odzyskiwania|\\bcheie de recuperare)\\W{0,3}[A-Z0-9]{4}(?:-[A-Z0-9]{4}){5}(?![\\w-])",
   "flight_number": "\\b(?i:flights?|flug|vlucht|vuelo|volo|zbor|vol)(?i:[ _-]?(?:number|nummer|no|nr|n°))?\\.?(?:\"?\\s?[:=#]\\s?\"?|\\s)(?:[A-Z]\\d|\\d[A-Z]|[A-Z]{2})[ -]?\\d{1,4}[A-Z]?\\b",
+  "game_asset_path": "^(?:(?:(?:/private)?/var/mobile/Containers/Data/Application/[^/\\n]+/(?:Documents/(?:updated/(?:sfx|emotes|music)|gamecaches)|Library/Caches/matchMadnessSoundEffect)|/[^\\n]*?/com\\.supercell\\.[a-z0-9_.]+/update/(?:sfx|emotes|music)|/data/(?:data|user(?:_de)?/\\d{1,3})/(?:com\\.totalbattle/files/assets|[^/\\n]+/files/gamecaches))/|[^\\n]*[/\\\\]XboxGames[/\\\\][^/\\\\\\n]+[/\\\\]Content[/\\\\])[^\\n]*",
   "gift_card_code": "\\b(?i:(paysafe(?:card)?|psc|flexepin|transcash)|(neosurf|(?<!\\d)(?<!\\d )pcs)|(apple|itunes)|(google ?play)|steam|amazon)\\b(?:\\D|\\d{1,3}\\D){0,24}?\\b(?(1)\\d{4}(?:[ -]?\\d{4}){2,3}(?![ -]?\\d{4})|(?(2)(?=[A-Z -]{0,11}\\d)(?=[\\d -]{0,11}[A-Z])[A-Z\\d]{4}[ -]?[A-Z\\d]{3}[ -]?[A-Z\\d]{3}|(?(3)X[A-Z\\d]{15}|(?=[A-Z -]{0,17}\\d)(?(4)[A-Z\\d]{4}(?:[ -]?[A-Z\\d]{4}){3,4}|[A-Z\\d]{4,5}-[A-Z\\d]{5,6}-[A-Z\\d]{4,5}))))\\b",
   "gls_tracking_number": {
     "regex": "\\b(?i:gls)\\b[^\\d\\n]{0,30}\\b\\d{11,12}\\b",
@@ -179,6 +180,8 @@
   },
   "ios_app_bundle_path": "^(?:/private)?/var/containers/Bundle/.*",
   "ios_app_container_path": "^(?:/private)?/var/(?:mobile/Containers/(?:Data/(?:Application|PluginKitPlugin)|Shared/AppGroup)|containers/Bundle/Application)/(?P<guid>[0-9A-Fa-f]{8}-(?:[0-9A-Fa-f]{4}-){3}[0-9A-Fa-f]{12})(?:/.*|$)",
+  "ios_call_services_path": "^(?:/private)?/var/mobile/Library/CallServices/[^\\n]*",
+  "ios_music_download_path": "^(?:/private)?/var/mobile/Media/Music/Downloads/[0-9]+\\.[A-Za-z0-9]+$",
   "ios_system_path": "^(?:/private/preboot/Cryptexes|(?:/private)?/var/MobileAsset|/(?:System|Library|Applications|Developer|usr|bin|sbin))/.*",
   "ios_udid": "\\b(?:(?i:udid|unique ?device ?id(?:entifier)?|(?:unique|target) ?identifier)(?:\\W{1,4}|</key>\\s{0,9}<string>)(?P<udid>[0-9a-fA-F]{40})|(?P<chip_id>0000[0-9A-Fa-f]{4})-(?P<ecid>[0-9A-Fa-f]{16}))\\b",
   "ios_voice_trigger_path": "^(?:/private)?/var/mobile/Library/VoiceTrigger/[^\\n]*",
@@ -308,13 +311,14 @@
     "regex": "\\b(?i:solana|sol|solscan|solflare|phantom)\\b[\\s\\S]{0,30}?\\b[1-9A-HJ-NP-Za-km-z]{32,44}\\b",
     "validator": "solana_address"
   },
-  "speech_synthesis_path": "^(?:(?:/private)?/var/mobile/Containers/Data/Application/[^/\\n]+/Library/Caches/tts|/data/(?:data|user(?:_de)?/\\d{1,3})/(?:com\\.google\\.android\\.tts|com\\.waze/[^/\\n]+/tts)|(?:/storage/(?:emulated/\\d{1,3}|self/primary)|/(?:mnt/)?sdcard|/data/media/\\d{1,3})/Android/data/com\\.google\\.android\\.apps\\.maps/[^/\\n]+/voice(?:http)?)/[^\\n]*",
+  "speech_synthesis_path": "^(?:(?:/private)?/var/mobile/Containers/Data/Application/[^/\\n]+/(?:Library/Caches/tts|Library/Application Support/CannedSpeechBundles(?:HTTP)?|tmp/NSIRD_[^/\\n]+/voice_instructions[^/\\n]*\\.zip|Documents/audioCues-[^/\\n]+)|/data/(?:data|user(?:_de)?/\\d{1,3})/(?:com\\.google\\.android\\.tts|com\\.waze/[^/\\n]+/tts|com\\.google\\.android\\.apps\\.maps/app_tts-temp|com\\.android\\.deskclock/files/[^/\\n]+/assets/dynamic_alarm)|(?:/storage/(?:emulated/\\d{1,3}|self/primary)|/(?:mnt/)?sdcard|/data/media/\\d{1,3})/Android/data/com\\.google\\.android\\.apps\\.maps/[^/\\n]+/voice(?:http)?)/[^\\n]*",
   "ssh_fingerprint": "\\bSHA256:[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048](?![\\w+/=])|(?<![\\w:])(?:MD5:)?(?=[0-9a-f:]{0,46}[a-f])[0-9a-f]{2}(?::[0-9a-f]{2}){15}(?![\\w:])",
   "ssh_public_key": "\\b(?:ssh-(?:ed25519|rsa|dss)|ecdsa-sha2-nistp(?:256|384|521)|sk-(?:ssh-ed25519|ecdsa-sha2-nistp256)@openssh\\.com) AAAA[0-9A-Za-z+/]{60,}={0,3}(?: [\\w.-]+@[\\w-]+(?:\\.[\\w-]+)*)?",
   "stellar_address": {
     "regex": "\\b(?:G[A-D][A-Z2-7]{54}|M[A-D][A-Z2-7]{67})\\b",
     "validator": "stellar_strkey"
   },
+  "streaming_cache_path": "^(?:(?:/private)?/var/mobile/Containers/Data/Application/[^/\\n]+/Library/(?:Caches/(?:TTPlayerCache|com\\.bytedance\\.x-element\\.videocaches|com\\.spotify\\.client/nsurlcache/fsCachedData)|(?:Application Support/)?AWEResource/effect/music)|/data/(?:data|user(?:_de)?/\\d{1,3})/com\\.zhiliaoapp\\.musically/(?:files/music/download|cache/rl_resource_offline))/[^\\n]*",
   "tel_uri": "\\b(?:tel|sms|smsto|mms|mmsto):(?://)?(?P<number>\\+?\\(?\\d{1,15}(?:[-.()]{1,2}\\d{1,15}){0,10})(?! ?\\d)(?:,\\+?\\(?\\d{1,15}(?:[-.()]{1,2}\\d{1,15}){0,10}(?! ?\\d)){0,9}(?:;[\\w-]{1,32}(?:=[\\w%+-]{1,64}(?:\\.[\\w%+-]{1,64}){0,10})?){0,5}(?:[?&][^\\s<>\"']*(?<![.,;:!?)\\]]))?",
   "telegram_link": "(?<![\\w.-])(?i:(?:https?://)?(?:t|telegram)\\.me)/(?:joinchat/|s/|\\+)?[\\w-]{3,}",
   "threema_link": "(?<![\\w.-])(?:https?://)?threema\\.id/[A-Z0-9*][A-Z0-9]{7}(?![\\w-])",
