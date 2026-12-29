@@ -8,6 +8,7 @@
   "android_app_data_path": "^(?:/data/(?:data|user(?:_de)?/\\d{1,3})|(?:/storage/(?:emulated/\\d{1,3}|self/primary|[0-9A-F]{4}-[0-9A-F]{4})|/(?:mnt/)?sdcard|/data/media/\\d{1,3})/Android/(?:data|media|obb))/(?P<package>[A-Za-z][A-Za-z0-9_]*(?:\\.[A-Za-z][A-Za-z0-9_]*)+)(?:/.*|$)",
   "android_id": "\\b(?i:android[ _-]?id|ssaid)(?:\\W{1,4}|\"\\s{1,3}value=\")(?P<android_id>[0-9a-fA-F]{13,16})\\b",
   "android_system_path": "^/(?:system|system_ext|system_root|product|vendor|odm|oem|apex|bin|sbin)/.*",
+  "animoji_cache_path": "^(?:/private)?/var/mobile/(?:Containers/(?:Data/(?:Application|PluginKitPlugin)|Shared/AppGroup)/[^/\\n]+/)?Library/Caches/Animoji/[a-z]+(?:_[a-z]+)*_AK\\d+_[^/\\n]+\\.atx$",
   "api_key": "(?:(?<![\\w-])|(?<=/bot))(?:A(?:KIA|SIA)[A-Z2-7]{16}|AIza[\\w-]{35}|gh[oprsu]_[A-Za-z0-9]{36,}|github_pat_\\w{82}|glpat-[\\w-]{20,}(?:\\.[0-9a-z]{9})?|xox[abeoprs]-\\d+-[\\w-]{10,}|[rs]k_live_[A-Za-z0-9]{20,}|sk-[\\w-]{20,}T3BlbkFJ[\\w-]{20,}|sk-ant-[a-z]+\\d\\d-[\\w-]{80,}|SG\\.[\\w-]{22}\\.[\\w-]{43}|npm_[A-Za-z0-9]{36}|hf_[A-Za-z]{34}|do[opr]_v1_[a-f0-9]{64}|\\d{5,16}:A[\\w-]{34})(?![\\w-])",
   "app_cache_path": "^/(?:[^/\\n]+/)*?(?:(?i:\\.?(?:caches?|thumbnails))/|(?i:emoji|sticker|drawable))[^\\n]*",
   "app_package_name": {

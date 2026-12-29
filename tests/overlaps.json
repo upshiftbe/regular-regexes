@@ -5,6 +5,7 @@
   "android_app_data_path ~ app_cache_path": "A cache folder inside an app's storage is both",
   "android_app_data_path ~ app_package_name": "The package name is part of the path",
   "android_system_path ~ app_package_name": "Folder names under /apex/ are package names",
+  "animoji_cache_path ~ app_cache_path": "The pictures lie in an app's caches",
   "app_cache_path ~ android_app_data_path": "A cache folder inside an app's storage is both",
   "app_cache_path ~ ios_app_container_path": "Caches inside an iOS app container are both",
   "app_package_name ~ url": "domain-shaped names that look like web addresses",
