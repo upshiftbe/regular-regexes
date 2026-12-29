@@ -64,6 +64,9 @@ Four more match pictures an app ships or downloads for its own screens: `rre.eff
 `rre.valdi_resource_path` (`Documents/Valdi/resources-<name>.dir/`: an interface framework's resources) and
 `rre.scaled_asset_path` (any image named `<name>@2x.<extension>` or `@3x`, iOS's naming for interface graphics).
 
+`rre.animoji_cache_path` matches the pictures of stock Animoji characters iOS draws for its picker,
+`Library/Caches/Animoji/<character>_AK<version>_<pose and size>.atx`.
+
 ```python
 rre.ios_system_path("/System/Library/PrivateFrameworks/x.caf")  # ['/System/Library/PrivateFrameworks/x.caf']
 rre.android_system_path("/data/system/usagestats/0")            # []

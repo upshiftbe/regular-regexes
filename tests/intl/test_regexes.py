@@ -5237,3 +5237,29 @@ def test_windows_app_cache_path():
         "",
     ):
         assert rre.windows_app_cache_path(path) == []
+
+
+def test_animoji_cache_path():
+    app = "/private/var/mobile/Containers/Data/Application/X/Library/Caches/Animoji"
+    name = "AK100000000_cameraGrid_friendly2_e1_o0_52.00x52.00At3.00x.atx"
+    for path in (
+        f"{app}/cow_{name}",
+        f"{app}/skull_{name}",
+        f"{app}/polar_bear_{name}",
+        f"/var/mobile/Containers/Shared/AppGroup/X/Library/Caches/Animoji/cow_{name}",
+        f"/private/var/mobile/Library/Caches/Animoji/cow_{name}",
+    ):
+        assert rre.animoji_cache_path(path) == [path]
+    for path in (
+        # A character the user made is named by its id, not by a stock character.
+        f"{app}/0A1B2C3D-0000-4000-8000-000000000000_{name}",
+        f"{app}/cow.atx",
+        f"{app}/cow_{name[:-4]}.png",
+        f"{app}/sub/cow_{name}",
+        f"/private/var/mobile/Containers/Data/Application/X/Library/Caches/Snapshots/cow_{name}",
+        f"/private/var/mobile/Containers/Data/Application/X/Documents/Animoji/cow_{name}",
+        "/private/var/mobile/Containers/Data/Application/X/Library/Caches/Snapshots/0A1B2C3D@3x.atx",
+        "/data/data/com.example/cache/Animoji/cow.atx",
+        "",
+    ):
+        assert rre.animoji_cache_path(path) == []
