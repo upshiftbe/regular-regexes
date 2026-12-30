@@ -67,6 +67,12 @@ Four more match pictures an app ships or downloads for its own screens: `rre.eff
 `rre.animoji_cache_path` matches the pictures of stock Animoji characters iOS draws for its picker,
 `Library/Caches/Animoji/<character>_AK<version>_<pose and size>.atx`.
 
+Three more match caches of pictures the user did not make: `rre.watch_face_preview_path`
+(`/private/var/mobile/Library/Caches/NanoTimeKit/GallerySnapshots/`: previews of Apple Watch faces),
+`rre.ar_asset_cache_path` (`Library/Caches/ar_assets_manager/` in an iOS app's data: assets shared by downloaded AR
+effects) and `rre.map_overlay_cache_path` (`Library/Caches/MapOverlays/fsCachedData/`: tiles drawn over an app's map).
+These three also match without the leading slash.
+
 ```python
 rre.ios_system_path("/System/Library/PrivateFrameworks/x.caf")  # ['/System/Library/PrivateFrameworks/x.caf']
 rre.android_system_path("/data/system/usagestats/0")            # []

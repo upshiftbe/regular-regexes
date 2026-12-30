@@ -5263,3 +5263,67 @@ def test_animoji_cache_path():
         "",
     ):
         assert rre.animoji_cache_path(path) == []
+
+
+IOS_PREFIXES = ("/private/var/", "private/var/", "/var/", "var/")
+IOS_APP = "mobile/Containers/Data/Application/0A1B2C3D-0000-4000-8000-000000000000"
+# The user's own files, and folders that only contain the word.
+IOS_USER_FILES = (
+    "/private/var/mobile/Media/DCIM/100APPLE/IMG_0001.HEIC",
+    "/private/var/mobile/Containers/Shared/AppGroup/X/Message/Media/1@s.example/a/b/1.jpg",
+    "/storage/emulated/0/DCIM/Camera/1.jpg",
+    "",
+)
+
+
+def test_watch_face_preview_path():
+    folder = "mobile/Library/Caches/NanoTimeKit/GallerySnapshots"
+    for prefix in IOS_PREFIXES:
+        for name in ("1.png", "sub folder/face-396x484.jpg"):
+            path = f"{prefix}{folder}/{name}"
+            assert rre.watch_face_preview_path(path) == [path]
+    for path in IOS_USER_FILES + (
+        f"/private/var/{folder}/",
+        f"/private/var/{folder}Old/1.png",
+        "/private/var/mobile/Library/Caches/NanoTimeKit/1.png",
+        "/private/var/mobile/Media/DCIM/GallerySnapshots/1.png",
+        f"/private/var/{IOS_APP}/Documents/NanoTimeKit/GallerySnapshots/1.png",
+        f"/backup/private/var/{folder}/1.png",
+    ):
+        assert rre.watch_face_preview_path(path) == []
+
+
+def test_ar_asset_cache_path():
+    folder = f"{IOS_APP}/Library/Caches/ar_assets_manager"
+    for prefix in IOS_PREFIXES:
+        for name in ("1.png", "effect/textures/face mask.ktx"):
+            path = f"{prefix}{folder}/{name}"
+            assert rre.ar_asset_cache_path(path) == [path]
+    for path in IOS_USER_FILES + (
+        f"/private/var/{folder}/",
+        f"/private/var/{folder}_photos/1.png",
+        f"/private/var/{IOS_APP}/Documents/ar_assets_manager/1.png",
+        f"/private/var/{IOS_APP}/Library/Caches/1.png",
+        "/private/var/mobile/Media/DCIM/ar_assets_manager/1.png",
+        "/private/var/mobile/Library/Caches/ar_assets_manager/1.png",
+        f"/backup/private/var/{folder}/1.png",
+    ):
+        assert rre.ar_asset_cache_path(path) == []
+
+
+def test_map_overlay_cache_path():
+    folder = f"{IOS_APP}/Library/Caches/MapOverlays/fsCachedData"
+    for prefix in IOS_PREFIXES:
+        for name in ("0A1B2C3D-0000-4000-8000-000000000001", "tile 1.png"):
+            path = f"{prefix}{folder}/{name}"
+            assert rre.map_overlay_cache_path(path) == [path]
+    for path in IOS_USER_FILES + (
+        f"/private/var/{folder}/",
+        f"/private/var/{IOS_APP}/Library/Caches/MapOverlays/Cache.db",
+        f"/private/var/{IOS_APP}/Library/Caches/com.example.app/fsCachedData/1",
+        f"/private/var/{IOS_APP}/Library/Caches/MyMapOverlays/fsCachedData/1",
+        f"/private/var/{IOS_APP}/Documents/MapOverlays/fsCachedData/1",
+        "/private/var/mobile/Media/DCIM/MapOverlays/1.png",
+        f"/backup/private/var/{folder}/1",
+    ):
+        assert rre.map_overlay_cache_path(path) == []
